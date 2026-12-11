@@ -1,0 +1,28 @@
+{% extends "products/base.html" %}
+
+{% block content %}
+
+<h1>🏠 Welcome to Inventory Management System</h1>
+
+<p id="hometxt">Manage your products easily.</p>
+
+<hr>
+
+<h2>Inventory Overview</h2>
+
+<div class="product-card">
+    <h3>Total Products</h3>
+    <h2>{{ total_products }}</h2>
+</div>
+
+<div class="product-card">
+    <h3>Low Stock Products</h3>
+    <h2>{{ low_stock_count }}</h2>
+</div>
+
+<div class="product-card">
+    <h3>Total Inventory Value</h3>
+    <h2>₹{{ total_value|floatformat:2 }}</h2>
+</div>
+
+{% endblock %}

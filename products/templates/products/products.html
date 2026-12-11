@@ -1,0 +1,46 @@
+
+{% extends "products/base.html" %}
+{% block content %}
+
+    <h1>Products Page</h1>
+
+    <hr>
+
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search product">
+        <button type="submit">Search</button>
+    </form>
+
+    <br>
+
+    <a href="/low-stock/">⚠️ View Low Stock Products</a>
+
+    <br><br>
+
+    <a href="/summary/">📊 Inventory Summary</a>
+
+    <br><br>
+
+    <a href="/export-csv/">📥 Export Inventory to CSV</a>
+
+    <br><br>
+
+    {% for product in products %}
+
+        <div class="product-card">
+
+            <h3>{{ product.name }}</h3>
+            <p>Price: ₹{{ product.price }}</p>
+            <p>Quantity: {{ product.quantity }}</p>
+
+            <a id="edit_btn" href="/edit-product/{{ product.id }}/">Edit</a>
+            <a id="delete_btn" href="/delete-product/{{ product.id }}/">Delete</a>
+
+            <a href="/stock-in/{{ product.id }}/">Stock In</a>
+            <a href="/stock-out/{{ product.id }}/">Stock Out</a>
+
+        </div>
+
+    {% endfor %}
+
+{% endblock %}

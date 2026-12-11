@@ -1,0 +1,44 @@
+
+{% extends "products/base.html" %}
+{% block content %}
+
+<div class="stock-container">
+
+    <h1>
+        {% if transaction_type == "IN" %}
+            Stock In
+        {% else %}
+            Stock Out
+        {% endif %}
+    </h1>
+
+    <h3>{{ product.name }}</h3>
+
+    <p>Current Quantity: <strong>{{ product.quantity }}</strong></p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Enter Quantity:</label>
+        <input type="number" name="quantity" min="1" required>
+
+        <br><br>
+
+        <button type="submit">
+            {% if transaction_type == "IN" %}
+                Add Stock
+            {% else %}
+                Remove Stock
+            {% endif %}
+        </button>
+    </form>
+
+    <a class="back-link" href="/products/">← Back to Products</a>
+
+</div>
+
+{% endblock %}

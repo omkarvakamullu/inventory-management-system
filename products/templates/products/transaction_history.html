@@ -1,0 +1,79 @@
+
+{% extends "products/base.html" %}
+{% block content %}
+
+<h1>Complete Inventory History</h1>
+
+<hr>
+
+{% for item in history %}
+
+    <div class="product-card">
+
+        {% if item.type == "stock" %}
+
+            <h3>
+                {% if item.record.product_name %}
+                    {{ item.record.product_name }}
+                {% elif item.record.product %}
+                    {{ item.record.product.name }}
+                {% else %}
+                    Deleted Product
+                {% endif %}
+            </h3>
+
+            <p>
+                Action:
+                {% if item.record.transaction_type == "IN" %}
+                    <strong style="color: green;">Stock In</strong>
+                {% else %}
+                    <strong style="color: red;">Stock Out</strong>
+                {% endif %}
+            </p>
+
+            <p>Quantity: {{ item.record.quantity }}</p>
+
+            <p>
+                Updated By:
+                {% if item.record.user %}
+                    <strong>{{ item.record.user.username }}</strong>
+                {% else %}
+                    Unknown
+                {% endif %}
+            </p>
+
+        {% else %}
+
+            <h3>{{ item.record.product_name }}</h3>
+
+            <p>
+                Action:
+                <strong>{{ item.record.get_action_display }}</strong>
+            </p>
+
+            <p>
+                Updated By:
+                {% if item.record.user %}
+                    <strong>{{ item.record.user.username }}</strong>
+                {% else %}
+                    Unknown
+                {% endif %}
+            </p>
+
+        {% endif %}
+
+        <p>Date: {{ item.created_at|date:"d-m-Y H:i" }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No inventory history found.</p>
+
+{% endfor %}
+
+<div style="text-align: center; margin: 25px 0;">
+    <a href="/products/">← Back to Products</a>
+</div>
+
+{% endblock %}

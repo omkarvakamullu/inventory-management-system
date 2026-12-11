@@ -1,0 +1,39 @@
+
+{% extends "products/base.html" %}
+{% block content %}
+
+<div class="stock-container">
+
+    <h1>Login</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color: red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p style="text-align: center;">
+        Don't have an account?
+        <a href="/register/">Register</a>
+    </p>
+
+</div>
+
+{% endblock %}

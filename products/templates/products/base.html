@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inventory Management System</title>
+</head>
+<link rel="stylesheet" href="{%static 'products/style.css'%}">
+<body>
+
+     
+    <nav class="navbar">
+
+        <div class="nav-left">
+            <a href="/">Home</a>
+            <a href="/products/">Products</a>
+            <a href="/add-product/">Add Product</a>
+            <a href="/low-stock/">Low Stock</a>
+            <a href="/summary/">Summary</a>
+            <a href="/transaction-history/">Transaction History</a>
+        </div>
+
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span class="username">Welcome, {{ user.username }}</span>
+                <a href="/logout/">Logout</a>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/register/">Register</a>
+            {% endif %}
+        </div>
+
+    </nav>
+
+
+    <hr>
+
+    {% block content %}
+
+    {% endblock %}
+
+</body>
+</html>

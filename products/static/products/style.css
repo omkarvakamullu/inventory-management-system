@@ -1,0 +1,394 @@
+
+/* ==============================
+   GLOBAL STYLING
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f6fa;
+    color: #263238;
+}
+
+h1 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #263b63;
+}
+
+h3 {
+    color: #334155;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==============================
+   NAVIGATION BAR
+================================ */
+
+nav {
+    background-color: #172554;
+    padding: 18px 22px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 22px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #93c5fd;
+}
+
+/* ==============================
+   HOME PAGE
+================================ */
+
+#hometxt {
+    text-align: center;
+    font-weight: bold;
+    color: #172554;
+    margin: 40px 0;
+}
+
+/* ==============================
+   BUTTONS
+================================ */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* ==============================
+   INPUT FIELDS
+================================ */
+
+input {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ==============================
+   PRODUCT CARDS
+================================ */
+
+.product-card {
+    background-color: white;
+    padding: 22px;
+    margin: 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.10);
+}
+
+/* ==============================
+   LOW STOCK CARD
+================================ */
+
+.low-stock-card {
+    background-color: #fff7ed;
+    padding: 22px;
+    margin: 15px;
+    border-radius: 12px;
+    border: 1px solid #fdba74;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ==============================
+   SUMMARY CARDS
+================================ */
+
+.summary-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    background-color: white;
+    padding: 24px;
+    margin: 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.summary-card h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.summary-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+    margin: 10px 0;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+}
+
+/* ==============================
+   EDIT AND DELETE BUTTONS
+================================ */
+
+#edit_btn {
+    background-color: #16a34a;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+#edit_btn:hover {
+    background-color: #15803d;
+}
+
+#delete_btn {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+#delete_btn:hover {
+    background-color: #b91c1c;
+}
+
+/* ==============================
+   STOCK IN / STOCK OUT PAGE
+================================ */
+
+.stock-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.stock-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.stock-container p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stock-container input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.stock-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stock-container button:hover {
+    background-color: #1d4ed8;
+}
+
+.stock-container .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #2563eb;
+}
+
+/* ==============================
+   STOCK IN / STOCK OUT BUTTONS
+================================ */
+
+.product-card a[href*="stock-in"] {
+    background-color: #16a34a;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px;
+}
+
+.product-card a[href*="stock-in"]:hover {
+    background-color: #15803d;
+}
+
+.product-card a[href*="stock-out"] {
+    background-color: #dc2626;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 4px;
+}
+
+.product-card a[href*="stock-out"]:hover {
+    background-color: #b91c1c;
+}
+
+/* ==============================
+   TABLE STYLING
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #172554;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+    background-color: #f1f5f9;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+    body {
+        margin: 10px;
+    }
+
+    nav {
+        padding: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+        font-size: 14px;
+    }
+
+    .summary-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary-card {
+        margin: 8px 0;
+    }
+
+    .product-card {
+        margin: 10px 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+
+/* Navigation alignment */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.navbar a {
+    margin-right: 0;
+}
+
+.nav-right .username {
+    color: #93c5fd;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        align-items: flex-start;
+    }
+
+    .nav-left,
+    .nav-right {
+        width: 100%;
+    }
+}

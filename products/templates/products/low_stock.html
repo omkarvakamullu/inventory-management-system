@@ -1,0 +1,20 @@
+{% extends "products/base.html" %}
+{% block content %}
+
+    <h1>⚠️ Low Stock Products</h1>
+
+    {% for product in products %}
+        <div class="low-stock-card">
+            <h3>{{ product.name }}</h3>
+
+            <p>Price: {{ product.price }}</p>
+
+            <p>Quantity: {{ product.quantity }}</p>
+
+        </div>
+
+    {% endfor %}
+    <br>
+
+    
+{% endblock %}
